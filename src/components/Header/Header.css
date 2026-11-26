@@ -1,0 +1,38 @@
+.header {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1512px;
+  height: 218px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--ink);
+  z-index: 5;
+}
+.header__logo {
+  position: absolute;
+  left: 106px;
+  top: 53px;
+  width: 109px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header__logo img { width: 109px; height: auto; display: block; }
+.header__nav {
+  position: absolute;
+  left: calc(50% + 76px);
+  top: 95.5px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 40px;
+  height: 27px;
+  white-space: nowrap;
+}
+.header__link {
+  font: 700 22px/35px var(--serif);
+  color: var(--ink);
+  display: block;
+}
+.header__link--wide { width: 115px; }
+.header__link:hover { color: var(--blue); }

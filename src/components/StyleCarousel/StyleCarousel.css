@@ -1,0 +1,30 @@
+.carousel {
+  position: absolute;
+  left: 0;
+  top: 993px;
+  width: 1512px;
+  height: 717px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.carousel:active { cursor: grabbing; }
+.carousel__track {
+  position: absolute;
+  left: -26px;
+  top: 71px;
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+  will-change: transform;
+}
+.carousel__item { position: relative; display: block; flex: none; overflow: hidden; }
+.carousel__item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}

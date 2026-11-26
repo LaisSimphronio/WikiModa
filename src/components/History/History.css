@@ -1,0 +1,39 @@
+.history__intro {
+  position: absolute;
+  left: 473px;
+  top: 1836px;
+  width: 557px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+.history__intro h2 { font: 700 60px/normal var(--serif); width: 721px; white-space: nowrap; }
+.history__intro p { font: 400 16px/25px var(--sans); width: 100%; }
+
+.history__card {
+  position: absolute;
+  top: 2024px;
+  height: 261px;
+  border: 3.196px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12.784px;
+  overflow: hidden;
+  text-align: center;
+  color: #000;
+}
+.history__card img { display: block; object-fit: contain; }
+.history__period { font: 400 17.045px/26.633px var(--sans); align-self: stretch; }
+.history__card h3 { font: 700 23.437px/37.286px var(--serif); white-space: pre-line; }
+.history__card p { font: 400 17.045px/26.633px var(--sans); white-space: pre-line; }
+
+/* Primeiro card é um pouco menor no Figma */
+.history__card--first { border-width: 3px; gap: 12px; }
+.history__card--first .history__period { font-size: 16px; line-height: 25px; }
+.history__card--first h3 { font-size: 22px; line-height: 35px; }
+.history__card--first p { font-size: 16px; line-height: 25px; }
+
+.history__arrow { position: absolute; }

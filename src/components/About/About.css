@@ -1,0 +1,15 @@
+.about {
+  position: absolute;
+  left: calc(50% + 12.5px);
+  top: 2367px;
+  transform: translateX(-50%);
+  padding: 60px 0;
+  display: flex;
+  gap: 200px;
+  align-items: flex-end;
+}
+.about__logo { width: 415px; height: 376px; object-fit: cover; display: block; flex: none; }
+.about__content { width: 514px; display: flex; flex-direction: column; gap: 25px; align-items: flex-start; }
+.about__content h2 { font: 700 60px/normal var(--serif); width: 100%; text-align: center; }
+.about__text { font: 400 16px/25px var(--sans); text-align: justify; width: 100%; }
+.about__text p + p { margin-top: 25px; }

@@ -1,0 +1,61 @@
+:root {
+  --bg: #d8c8b6;
+  --bar: #c1ac94;
+  --ink: #1c1c1c;
+  --blue: #7a9bb6;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bar);
+  z-index: 50;
+}
+
+.wrap { width: 100%; position: relative; }
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background: var(--bg);
+}
+
+.stage a { color: inherit; text-decoration: none; }
+
+/* Botão compartilhado (Hero e About) */
+.btn {
+  border: 2px solid var(--blue);
+  padding: 10px 20px;
+  font: 500 24px/normal var(--serif);
+  color: var(--blue);
+  white-space: nowrap;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn:hover { background: var(--blue); color: var(--bg); }
+
+/* Título com a palavra em destaque azul (ex.: "Sobre Nós") */
+.title-accent b { color: var(--blue); font-weight: 700; }

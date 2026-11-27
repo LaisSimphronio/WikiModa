@@ -1,11 +1,7 @@
+import capa from '../../assets/images/capa.png';
 import './Hero.css';
 
-/**
- * `image`: foto de capa do Figma (grupo de pessoas, 953x631).
- * Exemplo: impo
- *rt capa from '../../assets/images/hero.jpg' e <Hero image={capa} />
- */
-export default function Hero({ image }) {
+export default function Hero() {
   return (
     <section className="hero">
       <div className="hero__left">
@@ -29,11 +25,7 @@ export default function Hero({ image }) {
         </div>
       </div>
 
-      {image ? (
-        <img className="hero__photo" src={image} alt="" />
-      ) : (
-        <div className="hero__photo hero__photo--empty">[foto de capa do Figma — adicionar imagem]</div>
-      )}
+      <img className="hero__photo" src={capa} alt="" />
     </section>
   );
 }

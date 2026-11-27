@@ -5,6 +5,10 @@ import StyleCarousel from './components/StyleCarousel/StyleCarousel';
 import History from './components/History/History';
 import About from './components/About/About';
 import Footer from './components/Footer/Footer';
+import capa from './assets/images/capa.png';
+
+
+
 
 // Tamanho do frame "Home" no Figma
 const DESIGN_WIDTH = 1512;
@@ -21,7 +25,7 @@ export default function App() {
         style={{ width: DESIGN_WIDTH, height: DESIGN_HEIGHT, transform: `scale(${scale})` }}
       >
         <Header />
-        <Hero />
+        <Hero image={capa}/>
         <StyleCarousel />
         <History />
         <About />

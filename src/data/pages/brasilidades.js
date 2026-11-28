@@ -247,7 +247,8 @@ export const brasilidades = [
             "type": "image",
             "src": img08,
             "w": 464,
-            "h": 544
+            "h": 544,
+            "focus": "left center"
           }
         ]
       }

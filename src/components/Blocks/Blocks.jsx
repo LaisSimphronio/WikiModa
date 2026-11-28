@@ -1,4 +1,6 @@
+import { useCallback, useState } from 'react';
 import PhotoSlider from './PhotoSlider';
+import ImageModal from './ImageModal';
 import PhotoStrip from './PhotoStrip';
 import slugify from '../../utils/slugify';
 import useCompact from '../../hooks/useCompact';
@@ -15,6 +17,26 @@ export function RichText({ text }) {
     if (run.accent) node = <span className="accent">{node}</span>;
     return <span key={i}>{node}</span>;
   });
+}
+
+/** Foto clicável que abre ampliada num modal. */
+function ZoomableImage({ src, alt, className, style, children }) {
+  const [open, setOpen] = useState(false);
+  const close = useCallback(() => setOpen(false), []);
+  return (
+    <>
+      <button
+        type="button"
+        className={`zoomable ${className}`}
+        style={style}
+        onClick={() => setOpen(true)}
+        aria-label={alt ? `Ampliar foto: ${alt}` : 'Ampliar foto'}
+      >
+        {children}
+      </button>
+      {open && <ImageModal src={src} alt={alt} onClose={close} />}
+    </>
+  );
 }
 
 const plainText = (text) => (typeof text === 'string' ? text : text.map((r) => r.t).join(''));
@@ -43,17 +65,28 @@ function Block({ block, title }) {
       return <PhotoStrip images={block.images} label={title} />;
     case 'banner':
       // Fica logo abaixo do título: carrega já, sem esperar o lazy-load.
-      return <img className="block-banner" src={block.src} alt="" />;
-    case 'image':
       return (
-        <img
-          className="block-image"
+        <ZoomableImage className="block-banner-btn" src={block.src} alt={title}>
+          <img className="block-banner" src={block.src} alt="" />
+        </ZoomableImage>
+      );
+    case 'image':
+      // Quadro do Figma (w × h). `focus` (ex.: "left") escolhe qual parte da foto aparece no recorte.
+      return (
+        <ZoomableImage
+          className="block-image-btn"
           src={block.src}
-          alt=""
-          loading="lazy"
-          // Foto inteira, na proporção real do arquivo (o quadro do Figma cortava algumas, ex.: Catarina Mina).
+          alt={title}
           style={{ maxWidth: block.w }}
-        />
+        >
+          <img
+            className="block-image"
+            src={block.src}
+            alt=""
+            loading="lazy"
+            style={{ aspectRatio: `${block.w} / ${block.h}`, objectPosition: block.focus }}
+          />
+        </ZoomableImage>
       );
     case 'row':
       return (

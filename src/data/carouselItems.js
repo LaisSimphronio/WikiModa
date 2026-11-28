@@ -10,8 +10,9 @@ import alternativo from '../assets/images/carousel/alternativo.png';
 import streetwear from '../assets/images/carousel/streetwear.jpg';
 import retro from '../assets/images/carousel/retro.png';
 
-/** Altura da caixa de cada painel (px do Figma). */
+/** Tamanho fixo da caixa de cada painel (px do Figma). */
 export const PANEL_HEIGHT = 566;
+export const PANEL_WIDTH = 348;
 
 // Formato FIXO na tela: o centro é mais baixo e as bordas mais altas.
 // As fotos passam por esse "molde", então cada uma muda de forma ao rolar e a curva nunca quebra.
@@ -40,15 +41,42 @@ export const clipPathAt = (screenX, width) => {
   return `polygon(${[...top, ...bottom].join(', ')})`;
 };
 
+// O nome de cada estilo está gravado dentro da foto, em alturas um pouco diferentes.
+// `size` é o tamanho real do arquivo e `labelY` a altura do centro do nome (0 = topo, 1 = base),
+// medidos nas imagens. Com isso cada foto é encaixada no painel de modo que todos os nomes
+// fiquem na mesma linha (ver `photoBox`).
 export const carouselItems = [
-  { id: 'moderno', label: 'Moderno/Internet', image: moderno, width: 316.688 },
-  { id: 'cultural', label: 'Tradicional/Cultural', image: cultural, width: 357.708 },
-  { id: 'elegante', label: 'Elegante', image: elegante, width: 348.149 },
-  { id: 'casual', label: 'Casual', image: casual, width: 356 },
-  { id: 'romantico', label: 'Romântico', image: romantico, width: 347.313 },
-  { id: 'sportlife', label: 'Sportlife', image: sportlife, width: 347.395 },
-  { id: 'alta-costura', label: 'Alta-costura', image: altaCostura, width: 412.035 },
-  { id: 'alternativo', label: 'Alternativo', image: alternativo, width: 348.149 },
-  { id: 'streetwear', label: 'Streetwear', image: streetwear, width: 336.279 },
-  { id: 'retro', label: 'Retrô', image: retro, width: 456.833 },
+  { id: 'moderno', label: 'Moderno/Internet', image: moderno, size: [317, 619], labelY: 0.543 },
+  { id: 'cultural', label: 'Tradicional/Cultural', image: cultural, size: [358, 617], labelY: 0.541 },
+  { id: 'elegante', label: 'Elegante', image: elegante, size: [349, 619], labelY: 0.498 },
+  { id: 'casual', label: 'Casual', image: casual, size: [356, 622], labelY: 0.525 },
+  { id: 'romantico', label: 'Romântico', image: romantico, size: [348, 618], labelY: 0.492 },
+  { id: 'sportlife', label: 'Sportlife', image: sportlife, size: [349, 619], labelY: 0.506 },
+  { id: 'alta-costura', label: 'Alta-costura', image: altaCostura, size: [413, 619], labelY: 0.494 },
+  { id: 'alternativo', label: 'Alternativo', image: alternativo, size: [464, 628], labelY: 0.497 },
+  { id: 'streetwear', label: 'Streetwear', image: streetwear, size: [337, 619], labelY: 0.498 },
+  { id: 'retro', label: 'Retrô', image: retro, size: [374, 664], labelY: 0.494 },
 ];
+
+/**
+ * Posição/tamanho da foto dentro do painel para o nome ficar no centro vertical do painel,
+ * cobrindo o painel inteiro (como object-fit: cover).
+ */
+export const photoBox = ({ size: [w, h], labelY }, panelW = PANEL_WIDTH, panelH = PANEL_HEIGHT) => {
+  const scale = Math.max(
+    panelW / w,
+    panelH / h,
+    panelH / (2 * Math.min(labelY, 1 - labelY) * h),
+  );
+  const width = w * scale;
+  const height = h * scale;
+  return {
+    width,
+    height,
+    left: (panelW - width) / 2,
+    top: panelH / 2 - labelY * height,
+  };
+};
+
+/** Tamanho do painel no celular/tablet (mesma proporção do desktop). */
+export const COMPACT_PANEL = { width: 220, height: Math.round((220 * PANEL_HEIGHT) / PANEL_WIDTH) };

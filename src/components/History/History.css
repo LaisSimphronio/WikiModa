@@ -25,6 +25,9 @@
   text-align: center;
   color: #000;
 }
+.history__card { transition: border-color 0.2s, transform 0.2s; }
+.history__card:hover { border-color: var(--blue); transform: translateY(-4px); }
+.history__card:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 .history__card img { display: block; object-fit: contain; }
 .history__period { font: 400 17.045px/26.633px var(--sans); align-self: stretch; }
 .history__card h3 { font: 700 23.437px/37.286px var(--serif); white-space: pre-line; }
@@ -37,3 +40,26 @@
 .history__card--first p { font-size: 16px; line-height: 25px; }
 
 .history__arrow { position: absolute; }
+
+/* Desktop: os cards ficam posicionados no palco (display: contents não cria caixa) */
+.history__cards { display: contents; }
+
+@media (max-width: 1023px) {
+  .history__intro { position: static; transform: none; width: auto; padding: 24px 16px 0; }
+  .history__intro h2 { font-size: 34px; line-height: 1.15; width: auto; white-space: normal; }
+  .history__intro p { font-size: 16px; }
+  .history__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    padding: 24px 16px 16px;
+  }
+  .history__card { position: static; width: auto; height: auto; padding: 16px 10px; gap: 8px; }
+  .history__card h3 { white-space: normal !important; font-size: 21px; line-height: 1.25; }
+  .history__card p { white-space: normal; font-size: 15px; line-height: 1.5; }
+  .history__period { font-size: 15px; }
+  .history__arrow { display: none; }
+  .history__card--first .history__period { font-size: 15px; }
+  .history__card--first h3 { font-size: 21px; line-height: 1.25; }
+  .history__card--first p { font-size: 15px; line-height: 1.5; }
+}

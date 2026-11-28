@@ -19,13 +19,15 @@
   will-change: transform;
 }
 .carousel__item { position: relative; display: block; flex: none; overflow: hidden; }
+/* Tamanho e posição de cada foto vêm de photoBox() em carouselItems.js */
 .carousel__item img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  max-width: none;
   pointer-events: none;
   -webkit-user-drag: none;
+}
+
+@media (max-width: 1023px) {
+  .carousel { position: relative; top: auto; width: 100%; height: auto; padding: 24px 0 40px; }
+  .carousel__track { position: relative; left: 0; top: 0; gap: 16px; padding-left: 16px; }
 }

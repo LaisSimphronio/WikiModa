@@ -55,3 +55,14 @@
   color: var(--blue);
   text-align: center;
 }
+
+@media (max-width: 1023px) {
+  .hero { position: static; width: auto; padding: 24px 16px 8px; flex-direction: column; align-items: stretch; gap: 24px; }
+  .hero__photo { order: -1; width: 100%; height: auto; aspect-ratio: 953 / 631; }
+  .hero__left { width: 100%; gap: 20px; }
+  .hero__wordmark { font-size: 76px; }
+  .hero__wordmark span + span { font-size: 69px; margin: 50px 0 0 42px; height: auto; width: auto; }
+  .hero__lead { height: auto; }
+  .hero__lead p { transform: none; height: auto; text-align: left; font-size: 16px; line-height: 1.6; }
+  .hero__buttons { flex-wrap: wrap; gap: 12px; }
+}

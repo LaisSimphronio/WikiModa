@@ -1,0 +1,9 @@
+/* Cabeçalho tem 218px; o título começa 60px abaixo dele, como no Figma. */
+.content-page {
+  padding: 278px 100px 100px;
+  width: 1512px;
+}
+
+@media (max-width: 1023px) {
+  .content-page { width: auto; padding: 24px 16px 48px; }
+}

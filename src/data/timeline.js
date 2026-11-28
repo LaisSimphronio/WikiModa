@@ -6,6 +6,7 @@ import clothes from '../assets/images/icons/clothes.png';
 export const timeline = [
   {
     id: 'antiguidade',
+    section: 'moda-na-antiguidade-e-idade-media', // âncora na página /historia
     left: 86,
     width: 252,
     first: true,
@@ -17,6 +18,7 @@ export const timeline = [
   },
   {
     id: 'renascimento',
+    section: 'renascimento', // âncora na página /historia
     left: 439.77,
     width: 268.457,
     period: 'XIV - XVI',
@@ -27,6 +29,7 @@ export const timeline = [
   },
   {
     id: 'revolucao',
+    section: 'seculo-xix-revolucao-industrial', // âncora na página /historia
     left: 801.87,
     width: 265.261,
     period: 'XVIII - XIX',
@@ -38,6 +41,7 @@ export const timeline = [
   },
   {
     id: 'seculo-xxi',
+    section: '1990-a-2000', // âncora na página /historia
     left: 1160.87,
     width: 265.261,
     period: '2000 - Hoje',

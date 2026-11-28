@@ -34,5 +34,112 @@
   color: var(--ink);
   display: block;
 }
-.header__link--wide { width: 115px; }
 .header__link:hover { color: var(--blue); }
+
+/* Menu "ESTILOS" */
+.header__menu { position: relative; }
+.header__menu button.header__link {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.header__menu.is-open button.header__link { color: var(--blue); }
+.header__dropdown {
+  position: absolute;
+  left: -10px;
+  top: 100%;
+  margin-top: 0;
+  padding: 10px 0 0;
+  list-style: none;
+  width: 217px;
+  background: var(--bar);
+  border: 1px solid var(--ink);
+  border-top: 0;
+}
+.header__dropdown { display: none; }
+.header__menu:hover .header__dropdown,
+.header__menu.is-open .header__dropdown { display: block; }
+.header__menu:hover button.header__link { color: var(--blue); }
+.header__dropdown a {
+  display: block;
+  height: 45px;
+  padding: 10px 10px;
+  font: 400 16px/25px var(--sans);
+  color: var(--ink);
+}
+.header__dropdown a:hover,
+.header__dropdown a:focus-visible { background: var(--bg); color: var(--ink); }
+.header__link:focus-visible,
+.header__dropdown a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.header__toggle { display: none; }
+
+/* Tablet/celular: barra fixa no topo + menu hambúrguer */
+@media (max-width: 1023px) {
+  .header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+  .header__logo { position: static; width: 44px; height: 46px; }
+  .header__logo img { width: 44px; }
+
+  .header__toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .header__toggle span { display: block; height: 2px; background: var(--ink); transition: transform 0.2s, opacity 0.2s; }
+  .header.is-open .header__toggle span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .header.is-open .header__toggle span:nth-child(2) { opacity: 0; }
+  .header.is-open .header__toggle span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .header__nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    transform: none;
+    height: auto;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 16px 16px;
+    background: var(--bar);
+    border-bottom: 1px solid var(--ink);
+    white-space: normal;
+  }
+  .header.is-open .header__nav { display: flex; }
+  .header__link { font-size: 20px; line-height: 1.3; padding: 12px 0; width: 100%; text-align: left; }
+  .header__nav > * + * { border-top: 1px solid rgba(28, 28, 28, 0.15); }
+
+  /* Lista de estilos vira sanfona dentro do menu */
+  .header__menu:hover .header__dropdown { display: none; }
+  .header__menu.is-open .header__dropdown { display: block; }
+  .header__menu:hover button.header__link { color: var(--ink); }
+  .header__menu.is-open button.header__link { color: var(--blue); }
+  .header__dropdown {
+    position: static;
+    width: auto;
+    padding: 0 0 8px 16px;
+    border: 0;
+    background: none;
+  }
+  .header__dropdown a { height: auto; padding: 8px 0; font-size: 17px; }
+}

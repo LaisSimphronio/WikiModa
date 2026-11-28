@@ -1,24 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import QuizIntro from '../../components/Quiz/QuizIntro';
 import QuizQuestion from '../../components/Quiz/QuizQuestion';
 import QuizResult from '../../components/Quiz/QuizResult';
 import { quizQuestions } from '../../data/quizQuestions';
 
 export default function Quiz() {
-  // step 0 = tela inicial | 1..N = perguntas | N+1 = resultado
-  const [step, setStep] = useState(0);
+  // answers.length = quantas perguntas já foram respondidas
+  const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState([]);
   const total = quizQuestions.length;
+  const step = answers.length;
 
-  useEffect(() => { window.scrollTo(0, 0); }, [step]);
-
-  const answer = (style) => {
-    setAnswers((a) => [...a, style]);
-    setStep((s) => s + 1);
+  const top = () => window.scrollTo(0, 0);
+  const answer = (style) => { setAnswers((a) => [...a, style]); top(); };
+  const back = () => {
+    if (step === 0) setStarted(false);
+    else setAnswers((a) => a.slice(0, -1));
+    top();
   };
-  const restart = () => { setAnswers([]); setStep(0); };
+  const restart = () => { setAnswers([]); setStarted(false); top(); };
 
-  if (step === 0) return <QuizIntro onStart={() => setStep(1)} />;
-  if (step <= total) return <QuizQuestion key={step} question={quizQuestions[step - 1]} onAnswer={answer} />;
+  if (!started) return <QuizIntro onStart={() => { setStarted(true); top(); }} />;
+  if (step < total) {
+    return (
+      <QuizQuestion
+        key={step}
+        question={quizQuestions[step]}
+        number={step + 1}
+        total={total}
+        onAnswer={answer}
+        onBack={back}
+      />
+    );
+  }
   return <QuizResult answers={answers} onRestart={restart} />;
 }

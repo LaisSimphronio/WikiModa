@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom';
 import logo from '../../assets/images/logo-wm.png';
 import './About.css';
 
-export default function About() {
+/** `inFlow`: na página /sobre a seção fica no fluxo normal, em vez de posicionada na Home. */
+export default function About({ inFlow = false }) {
   return (
-    <section className="about" id="sobre">
+    <section className={inFlow ? 'about about--flow' : 'about'} id="sobre">
       <img className="about__logo" src={logo} alt="Logo Wiki Moda" />
       <div className="about__content title-accent">
         <h2>Sobre <b>Nós</b></h2>
@@ -19,7 +21,7 @@ export default function About() {
             conheça diferentes formas de enxergar e viver a moda.
           </p>
         </div>
-        <a className="btn" href="#">Descubra seu estilo</a>
+        <Link className="btn" to="/quiz">Descubra seu estilo</Link>
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import capa from '../../assets/images/capa.png';
 import './Hero.css';
 
@@ -20,8 +21,8 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero__buttons">
-          <a className="btn" href="#">Descubra seu estilo</a>
-          <button className="btn" type="button">Saiba mais</button>
+          <Link className="btn" to="/quiz">Descubra seu estilo</Link>
+          <Link className="btn" to="/sobre">Saiba mais</Link>
         </div>
       </div>
 

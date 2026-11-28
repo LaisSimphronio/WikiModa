@@ -1,17 +1,23 @@
 import { Link } from 'react-router-dom';
+import useCompact from '../../hooks/useCompact';
 import './Footer.css';
 
 const MENU = [
-  { label: 'História da Moda', href: '#historia' },
-  { label: 'Brasilidades', href: '#' },
+  { label: 'História da Moda', to: '/historia' },
+  { label: 'Brasilidades', to: '/brasilidades' },
   { label: 'Quiz', to: '/quiz' },
-  { label: 'Sobre Nós', href: '#sobre' },
+  { label: 'Sobre Nós', to: '/sobre' },
 ];
 
-/** `top`: posição vertical do rodapé no palco (px do Figma). */
-export default function Footer({ top = 2888 }) {
+/**
+ * `top`: posição vertical do rodapé no palco (px do Figma).
+ * `inFlow`: nas páginas de altura livre o rodapé vem logo depois do conteúdo.
+ */
+export default function Footer({ top = 2888, inFlow = false }) {
+  const compact = useCompact(); // no celular/tablet o rodapé sempre fica em fluxo
+  const flow = inFlow || compact;
   return (
-    <footer className="footer" style={{ top }}>
+    <footer className={flow ? 'footer footer--flow' : 'footer'} style={flow ? undefined : { top }}>
       <div className="footer__inner">
         <div className="footer__brand">
           <Link className="footer__wordmark" to="/" aria-label="Wiki Moda">

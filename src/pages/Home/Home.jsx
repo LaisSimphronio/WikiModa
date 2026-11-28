@@ -1,10 +1,10 @@
 import Stage from '../../components/Stage/Stage';
 import Header from '../../components/Header/Header';
-import Hero from '../../components/hero/hero';
+import Hero from '../../components/Hero/Hero';
 import StyleCarousel from '../../components/StyleCarousel/StyleCarousel';
-import History from '../../components/History/history';
-import About from '../../components/About/about';
-import Footer from '../../components/Footer/footer';
+import History from '../../components/History/History';
+import About from '../../components/About/About';
+import Footer from '../../components/Footer/Footer';
 
 export default function Home() {
   return (

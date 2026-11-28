@@ -56,6 +56,16 @@ body::before {
   justify-content: center;
 }
 .btn:hover { background: var(--blue); color: var(--bg); }
+/* Tablet/celular: palco sem escala, conteúdo em fluxo normal (ver hooks/useCompact.js) */
+.wrap--fluid { height: auto; }
+.stage--fluid { position: relative; width: 100%; transform: none; }
+@media (max-width: 1023px) {
+  .btn { font-size: 19px; padding: 10px 18px; }
+}
+
+/* Variante preenchida (ação principal) */
+.btn--solid { background: var(--blue); color: #fff; }
+.btn--solid:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 /* Título com a palavra em destaque azul (ex.: "Sobre Nós") */
 .title-accent b { color: var(--blue); font-weight: 700; }

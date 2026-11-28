@@ -1,19 +1,19 @@
 import { useEffect } from 'react';
 
-const DESIGN_WIDTH = 1512;
-
 /**
  * Carrossel infinito controlado só pelo usuário (arrastar ou trackpad horizontal).
  * A trilha deve conter a lista de itens renderizada 2x (original + cópia).
+ * `layoutKey`: mude-o quando o tamanho dos itens mudar (ex.: troca desktop/celular) para remedir.
  */
-export default function useInfiniteCarousel(boxRef, trackRef, count) {
+export default function useInfiniteCarousel(boxRef, trackRef, count, layoutKey) {
   useEffect(() => {
     const box = boxRef.current;
     const track = trackRef.current;
     if (!box || !track) return undefined;
 
     const loopWidth = track.children[count].offsetLeft - track.children[0].offsetLeft;
-    const k = () => DESIGN_WIDTH / document.documentElement.clientWidth;
+    // px de tela -> px da trilha (no desktop o palco está escalado; no celular a escala é 1)
+    const k = () => track.offsetWidth / (track.getBoundingClientRect().width || track.offsetWidth);
 
     let pos = 0;
     let velocity = 0;
@@ -91,5 +91,5 @@ export default function useInfiniteCarousel(boxRef, trackRef, count) {
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
     };
-  }, [boxRef, trackRef, count]);
+  }, [boxRef, trackRef, count, layoutKey]);
 }

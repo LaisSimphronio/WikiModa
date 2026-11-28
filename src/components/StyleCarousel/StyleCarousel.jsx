@@ -36,6 +36,7 @@ export default function StyleCarousel() {
               tabIndex={isCopy ? -1 : undefined}
               style={{ width: panelW, height: panelH }}
             >
+              {item.fill && <img className="carousel__fill" src={item.image} alt="" aria-hidden="true" draggable={false} />}
               <img src={item.image} alt={item.label} draggable={false} style={photoBox(item, panelW, panelH)} />
             </a>
           );

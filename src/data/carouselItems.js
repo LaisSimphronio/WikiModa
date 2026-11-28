@@ -41,41 +41,51 @@ export const clipPathAt = (screenX, width) => {
   return `polygon(${[...top, ...bottom].join(', ')})`;
 };
 
-// O nome de cada estilo está gravado dentro da foto, em alturas um pouco diferentes.
-// `size` é o tamanho real do arquivo e `labelY` a altura do centro do nome (0 = topo, 1 = base),
-// medidos nas imagens. Com isso cada foto é encaixada no painel de modo que todos os nomes
-// fiquem na mesma linha (ver `photoBox`).
+// O nome de cada estilo está gravado dentro da foto, em posições um pouco diferentes.
+// Medidas feitas nas imagens:
+//   size   = tamanho real do arquivo
+//   labelY = altura do centro do nome (0 = topo, 1 = base)
+//   labelX = centro horizontal do nome (padrão 0.5)
+//   fill   = true para fotos de fundo liso: não precisam cobrir a largura do painel; as sobras
+//            laterais mostram a própria foto desfocada (evita ampliar demais e cortar a cabeça)
+// Com isso cada foto é encaixada para todos os nomes ficarem na mesma linha (ver `photoBox`).
 export const carouselItems = [
-  { id: 'moderno', label: 'Moderno/Internet', image: moderno, size: [317, 619], labelY: 0.543 },
-  { id: 'cultural', label: 'Tradicional/Cultural', image: cultural, size: [358, 617], labelY: 0.541 },
-  { id: 'elegante', label: 'Elegante', image: elegante, size: [349, 619], labelY: 0.498 },
+  { id: 'moderno', label: 'Moderno/Internet', image: moderno, size: [313, 619], labelY: 0.543, fill: true },
+  { id: 'cultural', label: 'Tradicional/Cultural', image: cultural, size: [358, 617], labelY: 0.541, labelX: 0.473 },
+  { id: 'elegante', label: 'Elegante', image: elegante, size: [349, 619], labelY: 0.498, labelX: 0.521 },
   { id: 'casual', label: 'Casual', image: casual, size: [356, 622], labelY: 0.525 },
-  { id: 'romantico', label: 'Romântico', image: romantico, size: [348, 618], labelY: 0.492 },
-  { id: 'sportlife', label: 'Sportlife', image: sportlife, size: [349, 619], labelY: 0.506 },
+  { id: 'romantico', label: 'Romântico', image: romantico, size: [348, 618], labelY: 0.492, labelX: 0.506 },
+  { id: 'sportlife', label: 'Sportlife', image: sportlife, size: [349, 619], labelY: 0.506, labelX: 0.496 },
   { id: 'alta-costura', label: 'Alta-costura', image: altaCostura, size: [413, 619], labelY: 0.494 },
-  { id: 'alternativo', label: 'Alternativo', image: alternativo, size: [464, 628], labelY: 0.497 },
-  { id: 'streetwear', label: 'Streetwear', image: streetwear, size: [337, 619], labelY: 0.498 },
-  { id: 'retro', label: 'Retrô', image: retro, size: [374, 664], labelY: 0.494 },
+  { id: 'alternativo', label: 'Alternativo', image: alternativo, size: [464, 628], labelY: 0.497, labelX: 0.475 },
+  { id: 'streetwear', label: 'Streetwear', image: streetwear, size: [337, 619], labelY: 0.498, labelX: 0.496 },
+  { id: 'retro', label: 'Retrô', image: retro, size: [374, 664], labelY: 0.494, labelX: 0.568 },
 ];
 
+/** Menor escala em que a foto cobre o painel (só a altura, se ela tiver `fill`). */
+const baseScale = ({ size: [w, h], fill }, panelW, panelH) =>
+  fill ? panelH / h : Math.max(panelW / w, panelH / h);
+
 /**
- * Posição/tamanho da foto dentro do painel para o nome ficar no centro vertical do painel,
- * cobrindo o painel inteiro (como object-fit: cover).
+ * Altura (no painel) da linha onde todos os nomes ficam alinhados: a mais baixa entre as fotos
+ * encaixadas sem corte no topo. Assim nenhuma foto perde a parte de cima (rostos).
  */
-export const photoBox = ({ size: [w, h], labelY }, panelW = PANEL_WIDTH, panelH = PANEL_HEIGHT) => {
-  const scale = Math.max(
-    panelW / w,
-    panelH / h,
-    panelH / (2 * Math.min(labelY, 1 - labelY) * h),
-  );
+const labelLine = (panelW, panelH) =>
+  Math.max(...carouselItems.map((item) => item.labelY * item.size[1] * baseScale(item, panelW, panelH)));
+
+/**
+ * Posição/tamanho da foto dentro do painel: presa pelo topo, ampliada o necessário para o nome
+ * cair na linha comum e centralizada pelo nome (sem deixar sobras, exceto fotos com `fill`).
+ */
+export const photoBox = (item, panelW = PANEL_WIDTH, panelH = PANEL_HEIGHT) => {
+  const { size: [w, h], labelY, labelX = 0.5 } = item;
+  const line = labelLine(panelW, panelH);
+  const scale = Math.max(baseScale(item, panelW, panelH), line / (labelY * h));
   const width = w * scale;
   const height = h * scale;
-  return {
-    width,
-    height,
-    left: (panelW - width) / 2,
-    top: panelH / 2 - labelY * height,
-  };
+  const centered = panelW / 2 - labelX * width;
+  const left = width >= panelW ? Math.min(0, Math.max(panelW - width, centered)) : (panelW - width) / 2;
+  return { width, height, left, top: line - labelY * height }; // top = 0: o topo nunca é cortado
 };
 
 /** Tamanho do painel no celular/tablet (mesma proporção do desktop). */

@@ -51,7 +51,8 @@ function Block({ block, title }) {
           src={block.src}
           alt=""
           loading="lazy"
-          style={{ maxWidth: block.w, aspectRatio: `${block.w} / ${block.h}` }}
+          // Foto inteira, na proporção real do arquivo (o quadro do Figma cortava algumas, ex.: Catarina Mina).
+          style={{ maxWidth: block.w }}
         />
       );
     case 'row':

@@ -20,7 +20,7 @@
 
 .accent { color: var(--blue); }
 
-.block-image { display: block; width: 100%; height: auto; object-fit: cover; margin: 0 auto; }
+.block-image { display: block; width: 100%; height: auto; margin: 0 auto; }
 
 /* Faixa de largura total (palco inteiro), mesmo dentro da coluna de 1312px */
 .block-banner {
